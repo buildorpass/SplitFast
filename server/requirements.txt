@@ -1,0 +1,8 @@
+# Plain fastapi, NOT fastapi[standard]: the standard extra pulls in httpx and
+# email-validator, which are not approved dependencies for this project.
+fastapi==0.141.1
+uvicorn[standard]==0.52.1
+sqlalchemy==2.0.51
+alembic==1.18.5
+pydantic==2.13.4
+bcrypt==5.0.0
