@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date, datetime
 
 from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, utcnow
 
@@ -31,6 +31,15 @@ class Expense(Base):
     # Soft delete only: balances recompute, history stays.
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, default=None)
 
+    # Eager by default: an expense is never useful without its shares, and the
+    # timeline would otherwise issue one query per row.
+    splits: Mapped[list["ExpenseSplit"]] = relationship(
+        back_populates="expense",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+        order_by="ExpenseSplit.user_id",
+    )
+
 
 class ExpenseSplit(Base):
     __tablename__ = "expense_splits"
@@ -48,3 +57,5 @@ class ExpenseSplit(Base):
         ForeignKey("users.id", ondelete="RESTRICT"), primary_key=True
     )
     share_paise: Mapped[int] = mapped_column(Integer, nullable=False)
+
+    expense: Mapped[Expense] = relationship(back_populates="splits")
