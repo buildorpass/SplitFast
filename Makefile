@@ -1,4 +1,4 @@
-.PHONY: dev server client install types test test-server test-client fonts migrate revision
+.PHONY: dev server client install types test test-server test-client fonts migrate revision seed
 
 ifeq ($(OS),Windows_NT)
 VENV_BIN := .venv/Scripts
@@ -45,3 +45,6 @@ test-server:
 
 fonts:
 	node scripts/fetch-fonts.mjs
+
+seed:
+	$(PY) server/scripts/seed_demo.py

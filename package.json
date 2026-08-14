@@ -10,6 +10,7 @@
     "test": "npm run test:server && npm run test:client",
     "test:client": "npm --prefix client run test -- --run",
     "test:server": "node scripts/py.mjs -m pytest -q",
-    "migrate": "node scripts/py.mjs -m alembic upgrade head"
+    "migrate": "node scripts/py.mjs -m alembic upgrade head",
+    "seed": "node scripts/py.mjs scripts/seed_demo.py"
   }
 }

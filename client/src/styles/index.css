@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* Self-hosted, downloaded by `npm run fonts`. The system-ui fallback means a
+   failed download degrades to the platform sans rather than breaking. */
+@font-face {
+  font-family: "InterVariable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+}
+
+/* The whole visual system. No component hardcodes a hex value. */
+@theme {
+  --color-bg: #0b0f14;
+  --color-elevated: #121821;
+  /* One step lighter again, for a card sitting on a card. */
+  --color-elevated-2: #172030;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+
+  --color-text: #e6edf3;
+  --color-text-secondary: #9ba7b4;
+  --color-text-tertiary: #6b7885;
+
+  /* Focus rings and the primary action only. */
+  --color-accent: #4f8cff;
+  --color-owed: #3fb950;
+  --color-owe: #f85149;
+
+  --font-sans: "InterVariable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Only these steps exist. */
+  --spacing: 4px;
+
+  --radius-card: 10px;
+  --radius-input: 8px;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+  --duration-hover: 140ms;
+  --duration-enter: 200ms;
+
+  --container-column: 720px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    /* Body: 15px/400. */
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Accent is reserved for focus rings and the primary action. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(79, 140, 255, 0.28);
+  }
+
+  /* Every amount is tabular so columns of numbers line up. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@layer components {
+  .page-title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-tertiary);
+  }
+
+  .card {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform var(--duration-hover) var(--ease-out-soft),
+      background-color var(--duration-hover) var(--ease-out-soft),
+      border-color var(--duration-hover) var(--ease-out-soft);
+  }
+
+  /* Cards lift 1px on hover. Depth otherwise comes from lightness steps. */
+  .card-interactive:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-border-strong);
+  }
+
+  .field {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    color: var(--color-text);
+    padding: 10px 12px;
+    width: 100%;
+    transition:
+      border-color var(--duration-hover) var(--ease-out-soft),
+      background-color var(--duration-hover) var(--ease-out-soft);
+  }
+
+  .field::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  .field:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* 44px minimum tap target on touch screens. */
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    background-color: var(--color-elevated);
+    color: var(--color-text);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-hover) var(--ease-out-soft),
+      border-color var(--duration-hover) var(--ease-out-soft),
+      transform var(--duration-hover) var(--ease-out-soft);
+  }
+
+  .btn:hover:not(:disabled) {
+    background-color: var(--color-elevated-2);
+    border-color: var(--color-border-strong);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #06121f;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: #6b9dff;
+    border-color: #6b9dff;
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--color-text-secondary);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-elevated-2);
+    color: var(--color-text);
+    border-color: transparent;
+  }
+
+  @media (pointer: coarse) {
+    .btn,
+    .field {
+      min-height: 44px;
+    }
+  }
+
+  /*
+   * Mobile: fixed above the keyboard. Desktop: pinned to the top of the
+   * column. One element rather than two, so there is only ever one input to
+   * focus.
+   */
+  .command-bar-shell {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 30;
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 640px) {
+    .command-bar-shell {
+      position: sticky;
+      top: 0;
+      bottom: auto;
+      z-index: 20;
+      border-top: 0;
+      padding: 8px 0 16px;
+      margin-bottom: 8px;
+    }
+  }
+}
+
+@layer utilities {
+  /* New rows fade in and slide up 4px. No spring, no bounce. */
+  @keyframes enter-row {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-enter {
+    animation: enter-row var(--duration-enter) var(--ease-out-soft) both;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade {
+    animation: fade-in var(--duration-enter) var(--ease-out-soft) both;
+  }
+
+  /* An excluded avatar drops to 40% and desaturates. No checkboxes anywhere. */
+  .avatar-excluded {
+    opacity: 0.4;
+    filter: saturate(0.15);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-enter,
+    .animate-fade {
+      animation: none;
+    }
+
+    .card-interactive:hover {
+      transform: none;
+    }
+  }
+}
