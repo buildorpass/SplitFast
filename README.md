@@ -66,3 +66,4 @@ server/
 that Python 3.13 removed, and its bcrypt backend detection breaks against
 bcrypt 5.x. `app/core/security.py` calls `bcrypt` directly and signs its own
 HS256 tokens with `hmac` and `hashlib`.
+"# SplitFast" 
